@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TrialGuard - Never Pay for Forgotten Free Trials</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #1e40af;
+        --primary-light: #3b82f6;
+        --secondary: #10b981;
+        --dark: #1e293b;
+        --light: #f8fafc;
+        --gray: #64748b;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        color: var(--dark);
+        background-color: var(--light);
+        line-height: 1.6;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      section {
+        padding: 80px 0;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 15px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        text-align: center;
+        cursor: pointer;
+        font-size: 1.1rem;
+      }
+
+      .btn-primary {
+        background-color: var(--secondary);
+        color: white;
+        box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+      }
+
+      .btn-primary:hover {
+        background-color: #059669;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 25px rgba(16, 185, 129, 0.4);
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        border: 2px solid var(--primary);
+        color: var(--primary);
+      }
+
+      .btn-outline:hover {
+        background-color: var(--primary);
+        color: white;
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(135deg, var(--primary) 0%, #0f172a 100%);
+        color: white;
+        padding: 100px 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.05" d="M0,128L48,138.7C96,149,192,171,288,165.3C384,160,480,128,576,133.3C672,139,768,181,864,181.3C960,181,1056,139,1152,128C1248,117,1344,139,1392,149.3L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+        background-size: cover;
+        background-position: bottom;
+        background-repeat: no-repeat;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        line-height: 1.2;
+      }
+
+      .hero p {
+        font-size: 1.3rem;
+        margin-bottom: 40px;
+        opacity: 0.9;
+      }
+
+      /* Problem Section */
+      .problem {
+        background-color: white;
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .section-header h2 {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+      }
+
+      .section-header p {
+        max-width: 700px;
+        margin: 0 auto;
+        color: var(--gray);
+        font-size: 1.1rem;
+      }
+
+      .problem-content {
+        display: flex;
+        align-items: center;
+        gap: 50px;
+        flex-wrap: wrap;
+      }
+
+      .problem-text {
+        flex: 1;
+        min-width: 300px;
+      }
+
+      .problem-text h3 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        color: var(--primary);
+      }
+
+      .problem-points {
+        margin-top: 30px;
+      }
+
+      .problem-point {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 20px;
+      }
+
+      .problem-point i {
+        color: var(--secondary);
+        font-size: 1.5rem;
+        margin-right: 15px;
+        margin-top: 5px;
+      }
+
+      .problem-image {
+        flex: 1;
+        min-width: 300px;
+        background-color: #e2e8f0;
+        border-radius: 10px;
+        height: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      /* How It Works */
+      .how-it-works {
+        background-color: #f1f5f9;
+      }
+
+      .steps {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 30px;
+        margin-top: 50px;
+      }
+
+      .step {
+        flex: 1;
+        min-width: 250px;
+        background: white;
+        border-radius: 15px;
+        padding: 40px 30px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+      }
+
+      .step:hover {
+        transform: translateY(-10px);
+      }
+
+      .step-icon {
+        font-size: 3rem;
+        margin-bottom: 20px;
+      }
+
+      .step h3 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        color: var(--primary);
+      }
+
+      /* Comparison Section */
+      .comparison {
+        background-color: white;
+      }
+
+      .comparison-table {
+        max-width: 800px;
+        margin: 0 auto;
+        border-collapse: collapse;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .comparison-table th,
+      .comparison-table td {
+        padding: 20px;
+        text-align: center;
+      }
+
+      .comparison-table thead th {
+        background-color: var(--primary);
+        color: white;
+        font-size: 1.2rem;
+        font-weight: 600;
+      }
+
+      .comparison-table tbody tr:nth-child(odd) {
+        background-color: #f8fafc;
+      }
+
+      .comparison-table tbody tr:nth-child(even) {
+        background-color: white;
+      }
+
+      .comparison-table .feature {
+        text-align: left;
+        font-weight: 600;
+      }
+
+      .comparison-table .trialguard {
+        color: var(--secondary);
+        font-weight: 600;
+      }
+
+      .comparison-table .calendar {
+        color: var(--gray);
+      }
+
+      .comparison-table i.fa-check {
+        color: var(--secondary);
+        font-size: 1.2rem;
+      }
+
+      .comparison-table i.fa-times {
+        color: #ef4444;
+        font-size: 1.2rem;
+      }
+
+      /* FAQ Section */
+      .faq {
+        background-color: #f1f5f9;
+      }
+
+      .faq-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .faq-item {
+        margin-bottom: 20px;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .faq-question {
+        background-color: white;
+        padding: 20px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .faq-question::after {
+        content: "+";
+        font-size: 1.5rem;
+        transition: transform 0.3s ease;
+      }
+
+      .faq-question.active::after {
+        transform: rotate(45deg);
+      }
+
+      .faq-answer {
+        background-color: white;
+        padding: 0 20px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease, padding 0.3s ease;
+      }
+
+      .faq-question.active + .faq-answer {
+        padding: 20px;
+        max-height: 500px;
+      }
+
+      /* CTA Section */
+      .cta {
+        text-align: center;
+        background: linear-gradient(135deg, var(--primary) 0%, #0f172a 100%);
+        color: white;
+      }
+
+      .cta h2 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+      }
+
+      .cta p {
+        max-width: 600px;
+        margin: 0 auto 40px;
+        font-size: 1.2rem;
+        opacity: 0.9;
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--dark);
+        color: white;
+        padding: 30px 0;
+        text-align: center;
+      }
+
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero p {
+          font-size: 1.1rem;
+        }
+
+        .section-header h2 {
+          font-size: 2rem;
+        }
+
+        .problem-content {
+          flex-direction: column;
+        }
+
+        .steps {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Never Pay for Forgotten Free Trials Again</h1>
+          <p>
+            TrialGuard automatically tracks your free trials and warns you
+            before they turn into paid subscriptions.
+          </p>
+          <a href="#" class="btn btn-primary">Add to Chrome - It's Free</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem">
+      <div class="container">
+        <div class="section-header">
+          <h2>The Free Trial Trap</h2>
+          <p>
+            We've all been there - sign up for a free trial, forget about it,
+            and get charged $120 a year for something we never use.
+          </p>
+        </div>
+
+        <div class="problem-content">
+          <div class="problem-text">
+            <h3>The hassle of managing free trials</h3>
+            <p>
+              Free trials are great for trying new services, but they come with
+              a hidden cost: the mental load of tracking them all.
+            </p>
+
+            <div class="problem-points">
+              <div class="problem-point">
+                <i class="fas fa-calendar-times"></i>
+                <div>
+                  <h4>Calendar Reminders Aren't Enough</h4>
+                  <p>
+                    You set reminders but they get lost among dozens of other
+                    notifications.
+                  </p>
+                </div>
+              </div>
+
+              <div class="problem-point">
+                <i class="fas fa-dollar-sign"></i>
+                <div>
+                  <h4>Surprise Charges Hurt</h4>
+                  <p>
+                    Unexpected $9.99-$29.99 charges appear on your statement
+                    months later.
+                  </p>
+                </div>
+              </div>
+
+              <div class="problem-point">
+                <i class="fas fa-history"></i>
+                <div>
+                  <h4>The Cancellation Hassle</h4>
+                  <p>
+                    By the time you remember, you're stuck navigating complex
+                    cancellation processes.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="problem-image">
+            <div style="text-align: center; padding: 20px">
+              <div
+                style="
+                  background: #cbd5e1;
+                  width: 300px;
+                  height: 200px;
+                  border-radius: 5px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  margin-bottom: 20px;
+                "
+              >
+                <i
+                  class="fas fa-calendar-alt"
+                  style="font-size: 3rem; color: #64748b"
+                ></i>
+              </div>
+              <p style="color: #64748b; font-weight: 500">
+                Calendar reminders get lost in the noise
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <h2>How TrialGuard Works</h2>
+          <p>One-click protection for all your free trials</p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-icon">🌐</div>
+            <h3>Browse Normally</h3>
+            <p>
+              TrialGuard works silently in the background as you browse the web.
+              No setup required.
+            </p>
+          </div>
+
+          <div class="step">
+            <div class="step-icon">🛡️</div>
+            <h3>Guard with One Click</h3>
+            <p>
+              When you sign up for a trial, TrialGuard pops up. Click "Guard
+              This Trial" to add it to your protected list.
+            </p>
+          </div>
+
+          <div class="step">
+            <div class="step-icon">🔔</div>
+            <h3>Get Smart Alerts</h3>
+            <p>
+              Receive a notification 24 hours before your trial ends showing
+              exactly what you'll be charged.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison">
+      <div class="container">
+        <div class="section-header">
+          <h2>Tired of Manual Calendar Entries?</h2>
+          <p>Why waste time typing when TrialGuard does it automatically</p>
+        </div>
+
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Manual Calendar</th>
+              <th>TrialGuard</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="feature">Setup Time</td>
+              <td class="calendar">2-5 minutes per trial</td>
+              <td class="trialguard"><i class="fas fa-check"></i> 2 seconds</td>
+            </tr>
+            <tr>
+              <td class="feature">Steps Required</td>
+              <td class="calendar">5+ steps</td>
+              <td class="trialguard"><i class="fas fa-check"></i> 1 click</td>
+            </tr>
+            <tr>
+              <td class="feature">Cost Information</td>
+              <td class="calendar"><i class="fas fa-times"></i> Not shown</td>
+              <td class="trialguard">
+                <i class="fas fa-check"></i> Shows exact charge
+              </td>
+            </tr>
+            <tr>
+              <td class="feature">Automatic Detection</td>
+              <td class="calendar">
+                <i class="fas fa-times"></i> Manual entry
+              </td>
+              <td class="trialguard">
+                <i class="fas fa-check"></i> Detects automatically
+              </td>
+            </tr>
+            <tr>
+              <td class="feature">Notification Timing</td>
+              <td class="calendar">Whenever you set it</td>
+              <td class="trialguard">
+                <i class="fas fa-check"></i> 24 hours before charge
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+      <div class="container">
+        <div class="section-header">
+          <h2>Frequently Asked Questions</h2>
+          <p>Everything you need to know about TrialGuard</p>
+        </div>
+
+        <div class="faq-container">
+          <div class="faq-item">
+            <div class="faq-question">Is TrialGuard safe to use?</div>
+            <div class="faq-answer">
+              <p>
+                Absolutely! TrialGuard only reads the web pages you visit to
+                detect trial signups. We never access your personal data,
+                payment information, or browsing history. All data is stored
+                locally on your device.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              How does TrialGuard detect free trials?
+            </div>
+            <div class="faq-answer">
+              <p>
+                TrialGuard uses intelligent pattern recognition to identify when
+                you're on a free trial signup page. It recognizes thousands of
+                services including Netflix, Adobe, Spotify, Amazon Prime, and
+                more.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              What services does TrialGuard work with?
+            </div>
+            <div class="faq-answer">
+              <p>
+                TrialGuard works with over 2,000 popular services including
+                streaming platforms, software subscriptions, e-commerce trials,
+                and membership services. We're constantly adding new services
+                based on user feedback.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              Can I cancel trials through TrialGuard?
+            </div>
+            <div class="faq-answer">
+              <p>
+                TrialGuard doesn't cancel trials for you - we believe that
+                decision should remain in your hands. Instead, we give you
+                timely notifications with direct links to the cancellation page
+                so you can make an informed decision.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">How much does TrialGuard cost?</div>
+            <div class="faq-answer">
+              <p>
+                TrialGuard is completely free! We may offer premium features in
+                the future, but the core functionality will always remain free
+                to use.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="cta">
+      <div class="container">
+        <h2>Start Protecting Your Wallet Today</h2>
+        <p>
+          Join 50,000+ users who've saved an average of $127 per year with
+          TrialGuard
+        </p>
+        <a href="#" class="btn btn-primary">Add to Chrome - It's Free</a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 TrialGuard. All rights reserved.</p>
+        <p>The stress-free way to manage free trials.</p>
+      </div>
+    </footer>
+
+    <script>
+      // FAQ toggle functionality
+      document.querySelectorAll(".faq-question").forEach((question) => {
+        question.addEventListener("click", () => {
+          question.classList.toggle("active");
+        });
+      });
+    </script>
+  </body>
+</html>
